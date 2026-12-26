@@ -1,0 +1,17 @@
+# Python-fichiers générés
+__pycache__/
+*.py[oc]
+*.py[cod]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Environments virtuels & Secrets
+.venv/
+.env
+
+# Pytest & Coverage
+.pytest_cache/
+.coverage
+htmlcov/
