@@ -1,0 +1,70 @@
+name: Pipeline CI-CD Attrition RH
+
+on:
+  push:
+    branches:
+      - dev
+      - main
+  pull_request:
+    branches:
+      - dev
+      - main
+
+jobs:
+  qualite-et-tests:
+    name: Tests Unitaires, Fonctionnels & Couverture
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Recuperation du code source
+        uses: actions/checkout@v4
+
+      - name: Installation de uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Installation de Python 3.14 et des dependances
+        run: |
+          uv python install 3.14
+          uv sync --frozen
+
+      - name: Execution de Pytest et couverture
+        run: |
+          uv run pytest --cov=app --cov-report=term-missing || [ $? -eq 5 ]
+
+  deploy-test:
+    name: Deploiement Environnement Test
+    needs: qualite-et-tests
+    if: github.event_name == 'push' && github.ref == 'refs/heads/dev'
+    runs-on: ubuntu-latest
+    environment: test
+
+    steps:
+      - name: Recuperation du code valide
+        uses: actions/checkout@v4
+
+      - name: Simulation deploiement Test
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          SECRET_KEY: ${{ secrets.SECRET_KEY }}
+        run: |
+          echo "Tests valides. Deploiement sur environnement TEST..."
+
+  deploy-prod:
+    name: Deploiement Environnement Production
+    needs: qualite-et-tests
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: production
+
+    steps:
+      - name: Recuperation du code valide
+        uses: actions/checkout@v4
+
+      - name: Simulation deploiement Production
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          SECRET_KEY: ${{ secrets.SECRET_KEY }}
+        run: |
+          echo "Tests valides. Deploiement sur environnement PRODUCTION..."
