@@ -578,7 +578,7 @@ wheels = [
 [[package]]
 name = "projet-5b"
 version = "0.1.0"
-source = { editable = "." }
+source = { virtual = "." }
 dependencies = [
     { name = "fastapi" },
     { name = "joblib" },
@@ -605,7 +605,7 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "fastapi", specifier = ">=0.168.5" },
+    { name = "fastapi", specifier = ">=0.168.3" },
     { name = "joblib", specifier = ">=1.6.0" },
     { name = "numpy", specifier = ">=2.5.5" },
     { name = "pandas", specifier = ">=3.1.2" },
@@ -614,7 +614,7 @@ requires-dist = [
     { name = "pydantic", specifier = ">=2.14.4" },
     { name = "pydantic-settings", specifier = ">=2.16.4" },
     { name = "python-jose", extras = ["cryptography"], specifier = ">=3.5.0" },
-    { name = "python-multipart", specifier = ">=0.0.37" },
+    { name = "python-multipart", specifier = ">=0.0.36" },
     { name = "scikit-learn", specifier = ">=1.10.0" },
     { name = "shap", specifier = ">=0.54.1" },
     { name = "sqlalchemy", specifier = ">=2.1.10" },
